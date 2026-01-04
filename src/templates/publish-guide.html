@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --item-bg: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --accent-color: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      
+      --input-bg: #ffffff;
+      --input-border: #d1d5db;
+      --input-focus: #3b82f6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { 
+      padding: 24px; 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      width: 560px; 
+      color: var(--text-primary);
+    }
+
+    .card { 
+      background-color: var(--card-bg); 
+      padding: 28px; 
+      border-radius: 20px; 
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Header */
+    .header { 
+      display: flex; 
+      align-items: center; 
+      gap: 14px;
+      margin-bottom: 24px; 
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-gradient);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+      color: white;
+    }
+    .header-title { 
+      font-size: 22px; 
+      font-weight: 700; 
+      color: var(--text-primary);
+    }
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Form Section */
+    .form-section {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .num {
+      width: 24px;
+      height: 24px;
+      background: var(--accent-color);
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Form Field */
+    .form-field {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .field-required {
+      color: #ef4444;
+      font-size: 12px;
+    }
+    .field-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      width: 100%;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Option Grid */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .option-item {
+      background: var(--item-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-item:hover {
+      border-color: var(--accent-color);
+      background: #eff6ff;
+    }
+    .option-item.selected {
+      border-color: var(--accent-color);
+      background: #eff6ff;
+      box-shadow: 0 0 0 1px var(--accent-color);
+    }
+    .option-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .option-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .option-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    /* Fee Summary */
+    .fee-summary {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .fee-title {
+      font-size: 13px;
+      color: #b45309;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    .fee-label {
+      color: #92400e;
+    }
+    .fee-value {
+      color: #b45309;
+      font-weight: 600;
+      font-family: 'Roboto Mono', monospace;
+    }
+    .fee-total {
+      border-top: 1px dashed #fcd34d;
+      margin-top: 8px;
+      padding-top: 10px;
+    }
+    .fee-total .fee-label {
+      font-weight: 700;
+    }
+    .fee-total .fee-value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Command Preview */
+    .cmd-preview {
+      background: var(--item-bg);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+    }
+    .cmd-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .cmd-code {
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      font-size: 13px;
+      color: var(--accent-color);
+      background: #eff6ff;
+      padding: 10px;
+      border-radius: 6px;
+      word-break: break-all;
+      line-height: 1.5;
+      border: 1px solid #dbeafe;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .footer-hint {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="header-icon"></div>
+      <div>
+        <div class="header-title">发布任务</div>
+        <div class="header-subtitle">Publish Mission</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="num">1</span>
+        基础信息
+      </div>
+      <div class="form-field">
+        <div class="field-label">
+          <span>任务标题</span>
+          <span class="field-required">*必填</span>
+        </div>
+        <div class="field-input">-t "你的任务标题"</div>
+        <div class="field-hint">简洁明了地描述任务目标，5-50字</div>
+      </div>
+      <div class="form-field">
+        <div class="field-label">
+          <span>任务描述</span>
+          <span class="field-required">*必填</span>
+        </div>
+        <div class="field-input">-d "详细描述任务要求和完成标准"</div>
+        <div class="field-hint">详细说明任务内容、要求和注意事项</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="num">2</span>
+        奖励设置（二选一）
+      </div>
+      <div class="option-grid">
+        <div class="option-item selected">
+          <div class="option-icon"></div>
+          <div class="option-name">货币奖励</div>
+          <div class="option-desc">-r &lt;数额&gt;</div>
+        </div>
+        <div class="option-item">
+          <div class="option-icon"></div>
+          <div class="option-name">自定义奖励</div>
+          <div class="option-desc">-c "奖励描述"</div>
+        </div>
+      </div>
+      <div class="field-hint" style="margin-top: 12px;">货币奖励会收取比例手续费，自定义奖励收取固定手续费</div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="num">3</span>
+        任务参数
+      </div>
+      <div class="option-grid">
+        <div class="form-field" style="margin-bottom: 0;">
+          <div class="field-label"><span>最大接取人数</span></div>
+          <div class="field-input">-m &lt;人数&gt;</div>
+          <div class="field-hint">默认1人，0表示不限</div>
+        </div>
+        <div class="form-field" style="margin-bottom: 0;">
+          <div class="field-label"><span>完成条件</span></div>
+          <div class="field-input">--cond manual|count</div>
+          <div class="field-hint">管理员确认 或 计数</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="num">4</span>
+        结束条件
+      </div>
+      <div class="option-grid">
+        <div class="option-item">
+          <div class="option-icon"></div>
+          <div class="option-name">按时间</div>
+          <div class="option-desc">--end time --endval 2h/1d</div>
+        </div>
+        <div class="option-item">
+          <div class="option-icon"></div>
+          <div class="option-name">按接取人数</div>
+          <div class="option-desc">--end acceptCount</div>
+        </div>
+        <div class="option-item">
+          <div class="option-icon"></div>
+          <div class="option-name">按完成人数</div>
+          <div class="option-desc">--end completeCount</div>
+        </div>
+        <div class="option-item selected">
+          <div class="option-icon"></div>
+          <div class="option-name">永不结束</div>
+          <div class="option-desc">--end never（默认）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fee-summary" id="feeSummary">
+      <div class="fee-title"> 费用说明</div>
+      <div class="fee-row">
+        <span class="fee-label">基础手续费</span>
+        <span class="fee-value" id="baseFee"></span>
+      </div>
+      <div class="fee-row">
+        <span class="fee-label">奖励手续费率</span>
+        <span class="fee-value" id="feeRate"></span>
+      </div>
+      <div class="fee-row">
+        <span class="fee-label">自定义奖励额外费</span>
+        <span class="fee-value" id="customFee"></span>
+      </div>
+      <div class="fee-row">
+        <span class="fee-label">最低手续费</span>
+        <span class="fee-value" id="minFee"></span>
+      </div>
+      <div class="fee-row fee-total">
+        <span class="fee-label">公式</span>
+        <span class="fee-value">手续费 + 押金  人数</span>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="num"></span>
+        命令示例
+      </div>
+      <div id="examples"></div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-hint">
+        复制上方指令并根据实际需求修改参数后发送<br>
+        提交后等待管理员审核
+      </div>
+      <div class="footer-note">
+        审核通过后任务将自动发布，拒绝后押金退还（手续费不退）
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="data-source">
+{{DATA}}
+  </script>
+  <script>
+    const DATA = JSON.parse(document.getElementById('data-source').textContent);
+    
+    document.getElementById('baseFee').textContent = DATA.baseFee + ' ' + DATA.currency;
+    document.getElementById('feeRate').textContent = DATA.feeRate + '%';
+    document.getElementById('customFee').textContent = DATA.customRewardFee + ' ' + DATA.currency;
+    document.getElementById('minFee').textContent = DATA.minFee + ' ' + DATA.currency;
+    
+    // Examples
+    const examplesHtml = DATA.examples.map(ex => 
+      <div class="cmd-preview" style="margin-bottom: 12px;">
+        <div class="cmd-title"> - 预计费用:  </div>
+        <div class="cmd-code"></div>
+      </div>
+    ).join('');
+    document.getElementById('examples').innerHTML = examplesHtml;
+  </script>
+</body>
+</html>

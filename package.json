@@ -9,14 +9,38 @@
     "dist"
   ],
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').cpSync('src/templates', 'lib/templates', {recursive: true})\""
+  },
   "keywords": [
     "chatbot",
     "koishi",
-    "plugin"
+    "plugin",
+    "任务",
+    "mission",
+    "task",
+    "monetary",
+    "货币",
+    "经济",
+    "economy"
   ],
+  "koishi": {
+    "description": {
+      "en": "Provide task/mission functionality for monetary economy system",
+      "zh": "为monetary货币系统提供任务发布与接取功能"
+    },
+    "service": {
+      "required": [
+        "database"
+      ],
+      "optional": [
+        "monetary",
+        "puppeteer"
+      ]
+    }
+  },
   "devDependencies": {},
   "peerDependencies": {
-    "koishi": "4.18.9"
+    "koishi": "^4.18.0"
   }
 }

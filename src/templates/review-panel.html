@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --item-bg: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --accent-color: #3b82f6;
+      
+      --status-pending: #d97706;
+      --status-approved: #059669;
+      --status-rejected: #dc2626;
+      --status-modified: #2563eb;
+      --status-pending-bg: #fef3c7;
+      --status-approved-bg: #d1fae5;
+      --status-rejected-bg: #fee2e2;
+      --status-modified-bg: #dbeafe;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { 
+      padding: 24px; 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      width: 600px; 
+      color: var(--text-primary);
+    }
+
+    .card { 
+      background-color: var(--card-bg); 
+      padding: 28px; 
+      border-radius: 20px; 
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Header */
+    .header { 
+      display: flex; 
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px; 
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+      color: white;
+    }
+    .header-title { 
+      font-size: 22px; 
+      font-weight: 700; 
+      color: var(--text-primary);
+    }
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .pending-count {
+      background: var(--status-pending-bg);
+      color: var(--status-pending);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Review List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-item {
+      background: var(--item-bg);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .review-id {
+      font-size: 12px;
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+    .review-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .review-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .review-status.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending);
+    }
+    .review-status.modified {
+      background: var(--status-modified-bg);
+      color: var(--status-modified);
+    }
+
+    .review-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .info-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .info-value.reward {
+      color: #d97706;
+    }
+    .info-value.fee {
+      color: var(--accent-color);
+    }
+
+    .review-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding: 12px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      max-height: 80px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'Roboto Mono', monospace;
+      border: 1px solid;
+      cursor: pointer;
+    }
+    .action-btn.approve {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #059669;
+    }
+    .action-btn.reject {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+    .action-btn.modify {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #2563eb;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+    }
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    .empty-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="header-left">
+        <div class="header-icon"></div>
+        <div>
+          <div class="header-title">任务审核</div>
+          <div class="header-subtitle">Review Panel</div>
+        </div>
+      </div>
+      <div class="pending-count" id="pendingCount"></div>
+    </div>
+    
+    <div class="review-list" id="reviewList"></div>
+    
+    <div class="footer">
+      使用对应指令进行审核操作
+    </div>
+  </div>
+
+  <script type="application/json" id="data-source">
+{{DATA}}
+  </script>
+  <script>
+    const DATA = JSON.parse(document.getElementById('data-source').textContent);
+    
+    document.getElementById('pendingCount').textContent = DATA.tasks.length + ' 待审核';
+    
+    const reviewList = document.getElementById('reviewList');
+    
+    if (DATA.tasks.length === 0) {
+      reviewList.innerHTML = 
+        <div class="empty-state">
+          <div class="empty-icon"></div>
+          <div class="empty-text">没有待审核的任务</div>
+        </div>
+      ;
+    } else {
+      reviewList.innerHTML = DATA.tasks.map(p => 
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <div class="review-id">#  </div>
+              <div class="review-title"></div>
+            </div>
+            <div class="review-status pending">待审核</div>
+          </div>
+          <div class="review-info">
+            <div class="info-item">
+              <span class="info-label">奖励</span>
+              <span class="info-value reward"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">已付费用</span>
+              <span class="info-value fee"> </span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">手续费</span>
+              <span class="info-value"> </span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">提交时间</span>
+              <span class="info-value"></span>
+            </div>
+          </div>
+          <div class="review-desc"></div>
+          <div class="review-actions">
+            <span class="action-btn approve">mission.admin.approve </span>
+            <span class="action-btn reject">mission.admin.reject  -n "原因"</span>
+            <span class="action-btn modify">mission.admin.modify  -f 费用 -n "说明"</span>
+          </div>
+        </div>
+      ).join('');
+    }
+  </script>
+</body>
+</html>
