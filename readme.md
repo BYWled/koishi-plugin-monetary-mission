@@ -1,6 +1,6 @@
 # koishi-plugin-monetary-mission
 
-[![npm](https://img.shields.io/npm/v/koishi-plugin-monetary-mission?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-monetary-mission)
+[![npm](https://img.shields.io/npm/v/koishi-plugin-monetary-mission?style=flat-square)](https://www.npmjs.com/package/koishi-plugin-monetary-mission) [![GitHub stars](https://img.shields.io/github/stars/BYWled/koishi-plugin-monetary-mission?style=flat-square&logo=github)](https://github.com/BYWled/koishi-plugin-monetary-mission) [![Gitee](https://img.shields.io/badge/Gitee-Project-c71d23?style=flat-square&logo=gitee&logoColor=white)](https://gitee.com/BYWled/koishi-plugin-monetary-mission)
 
 为 Koishi 的货币系统提供任务/悬赏功能。插件支持管理员直接发布任务、普通用户付费提交任务（管理员审核）、用户接取/完成任务并领取奖励，以及灵活的手续费与押金逻辑。
 
