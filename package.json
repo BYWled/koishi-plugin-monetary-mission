@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-monetary-mission",
   "description": "为monetary提供用户任务功能 | Provide user task functionality for monetary",
-  "version": "0.0.1",
+  "version": "1.0.0-Alpha.1",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
